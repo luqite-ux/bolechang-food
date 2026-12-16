@@ -1,0 +1,12 @@
+{
+  "react": "19.2.8",
+  "react-dom": "19.2.8",
+  "scheduler": "0.27.0",
+  "framer-motion": "14.1.0",
+  "motion-dom": "14.1.0",
+  "motion-utils": "14.1.0",
+  "@phosphor-icons/react": "2.1.10",
+  "clsx": "2.1.1",
+  "tailwind-merge": "3.6.0",
+  "tailwindcss": "4.3.3"
+}
