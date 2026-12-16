@@ -120,7 +120,7 @@ export async function getTenantCmsData(): Promise<TenantCmsBundle> {
         slug: String(c.slug),
         name: String(c.name_en || c.name_i18n?.en || c.name),
         description: String(c.description_en || c.description_i18n?.en || c.description || ''),
-        image: catImageBySlug.get(String(c.slug)) || fallbackCategories.find((fc) => fc.slug === c.slug)?.image || assets.chocolateGiftBox,
+        image: fallbackCategories.find((fc) => fc.slug === c.slug)?.image || catImageBySlug.get(String(c.slug)) || assets.chocolateGiftBox,
       }))
     : fallbackCategories
 
