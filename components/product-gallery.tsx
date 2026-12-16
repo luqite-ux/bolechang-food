@@ -9,8 +9,8 @@ export function ProductGallery({ images }: { images: { src: string; alt: string 
 
   return (
     <div>
-      <div className="overflow-hidden rounded-lg border border-border bg-background">
-        <img src={current.src} alt={current.alt} className="aspect-square w-full object-contain p-4" />
+      <div className="overflow-hidden rounded-lg border border-border bg-white">
+        <img src={current.src} alt={current.alt} className="aspect-square w-full object-cover object-center" />
       </div>
       <ul className="mt-3 grid grid-cols-4 gap-3" aria-label="Product images">
         {images.map((img, i) => (

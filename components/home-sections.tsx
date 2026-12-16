@@ -5,12 +5,12 @@ import { ProductCard } from '@/components/product-card'
 import { ScrollRail } from '@/components/scroll-rail'
 import { CertificationGrid } from '@/components/certification-grid'
 import { ScrollReveal } from '@/components/scroll-reveal'
+import { WorkflowShowcase } from '@/components/workflow-showcase'
 import {
   assets,
   categories as defaultCategories,
   company,
   products as defaultProducts,
-  workflowSteps,
   type Category,
   type Product,
 } from '@/lib/mock-data'
@@ -41,14 +41,14 @@ export function CategoryShowcase({
                     href={`/products?category=${c.slug}`}
                     className="group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-1 hover:border-primary hover:shadow-md"
                   >
-                    <div className="bg-background">
+                    <div className="overflow-hidden bg-white">
                       <img
                         src={c.image}
                         alt={`${c.name} product range`}
                         loading="lazy"
-                        width={400}
-                        height={300}
-                        className="aspect-[4/3] w-full object-contain p-4 transition-transform duration-300 group-hover:scale-105"
+                        width={480}
+                        height={360}
+                        className="aspect-[4/3] w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
                       />
                     </div>
                     <div className="flex flex-1 flex-col gap-2 p-5">
@@ -107,22 +107,26 @@ export function WhyUsBento() {
         </ScrollReveal>
         <div className="mt-10 grid gap-5 lg:grid-cols-6 lg:grid-rows-2">
           <ScrollReveal className="lg:col-span-3 lg:row-span-2">
-            <div className="relative h-full overflow-hidden rounded-lg bg-ink text-ink-foreground">
-              <img
-                src={assets.cleanroom}
-                alt="Cleanroom production workshop"
-                loading="lazy"
-                width={900}
-                height={675}
-                className="absolute inset-0 size-full object-cover opacity-50"
-              />
-              <div className="relative flex h-full min-h-80 flex-col justify-end bg-gradient-to-t from-ink via-ink/60 to-transparent p-8">
-                <Factory className="size-8" aria-hidden="true" />
-                <h3 className="mt-4 text-2xl font-semibold">
-                  {company.factoryArea} factory, {company.workshops} workshops
-                </h3>
-                <p className="mt-2 max-w-md text-ink-foreground/85">
-                  Automated lines for gummies, chocolate, preserved fruit, crispy snacks and nuts under one roof in Jieyang.
+            <div className="flex h-full flex-col overflow-hidden rounded-lg border border-border bg-ink text-ink-foreground">
+              <div className="relative min-h-[240px] flex-1 overflow-hidden bg-white">
+                <img
+                  src={assets.cleanroom}
+                  alt="Bright cleanroom food production and packaging workshop"
+                  loading="lazy"
+                  width={900}
+                  height={600}
+                  className="size-full object-cover object-center"
+                />
+              </div>
+              <div className="p-6 sm:p-7">
+                <div className="flex items-center gap-3">
+                  <Factory className="size-6 shrink-0 text-primary" aria-hidden="true" />
+                  <h3 className="text-xl font-semibold sm:text-2xl">
+                    {company.factoryArea} factory, {company.workshops} workshops
+                  </h3>
+                </div>
+                <p className="mt-2 text-sm leading-relaxed text-ink-foreground/85 sm:text-base">
+                  Automated cleanroom lines for gummies, chocolate, preserved fruit, crispy snacks and nuts under one roof in Jieyang.
                 </p>
               </div>
             </div>
@@ -227,28 +231,7 @@ export function ProofGallery() {
 }
 
 export function WorkflowSection({ title }: { title: string }) {
-  return (
-    <section className="bg-background py-16 lg:py-24">
-      <div className="mx-auto max-w-7xl px-4 lg:px-8">
-        <ScrollReveal>
-          <h2 className="max-w-2xl text-3xl font-bold sm:text-4xl">{title}</h2>
-        </ScrollReveal>
-        <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {workflowSteps.map((s, i) => (
-            <li key={s.title}>
-              <ScrollReveal delayMs={i * 70} className="h-full">
-                <div className="h-full rounded-lg border border-border bg-card p-6">
-                  <span className="font-display text-2xl font-bold tabular-nums text-primary">{i + 1}</span>
-                  <h3 className="mt-3 text-lg font-semibold">{s.title}</h3>
-                  <p className="mt-2 text-sm text-muted-foreground">{s.text}</p>
-                </div>
-              </ScrollReveal>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  )
+  return <WorkflowShowcase title={title} />
 }
 
 export function InquiryCta() {

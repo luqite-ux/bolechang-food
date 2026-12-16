@@ -36,14 +36,16 @@ export default async function OemOdmPage() {
             <li key={f.name}>
               <ScrollReveal delayMs={idx * 60} className="h-full">
                 <div className="h-full overflow-hidden rounded-lg border border-border bg-card">
-                  <img
-                    src={f.image}
-                    alt={f.name}
-                    loading="lazy"
-                    width={480}
-                    height={480}
-                    className="aspect-square w-full bg-background object-contain p-4"
-                  />
+                  <div className="overflow-hidden bg-white">
+                    <img
+                      src={f.image}
+                      alt={f.name}
+                      loading="lazy"
+                      width={480}
+                      height={480}
+                      className="aspect-square w-full object-cover object-center"
+                    />
+                  </div>
                   <div className="p-5">
                     <h3 className="text-lg font-semibold">{f.name}</h3>
                     <p className="mt-2 text-sm text-muted-foreground">{f.text}</p>

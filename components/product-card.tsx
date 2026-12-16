@@ -6,12 +6,12 @@ export function ProductCard({ product }: { product: Product }) {
   const category = getCategory(product.categorySlug)
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card">
-      <Link href={`/products/${product.slug}`} className="block bg-background" aria-label={product.name}>
+      <Link href={`/products/${product.slug}`} className="block overflow-hidden bg-white" aria-label={product.name}>
         <img
           src={product.image}
           alt={`${product.name} packaging`}
           loading="lazy"
-          className="aspect-square w-full object-contain p-4 transition-transform duration-300 group-hover:scale-105"
+          className="aspect-square w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
         />
       </Link>
       <div className="flex flex-1 flex-col gap-3 p-4">
