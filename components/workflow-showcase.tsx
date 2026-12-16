@@ -82,9 +82,9 @@ export function WorkflowShowcase({ title }: { title: string }) {
           </Button>
         </div>
 
-        <div className="mt-10 grid items-stretch gap-8 lg:grid-cols-12">
+        <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-stretch">
           {/* Left: Interactive 5-step connected timeline */}
-          <ol className="flex flex-col gap-2 lg:col-span-6">
+          <ol className="flex h-full flex-col justify-between gap-3 lg:col-span-6">
             {steps.map((s, idx) => {
               const Icon = s.icon
               const isSelected = idx === active
@@ -135,14 +135,14 @@ export function WorkflowShowcase({ title }: { title: string }) {
             })}
           </ol>
 
-          {/* Right: Visual stage synced with active step */}
-          <div className="flex flex-col overflow-hidden rounded-xl border border-border bg-ink text-ink-foreground lg:col-span-6">
-            <div className="relative flex-1 min-h-[280px] sm:min-h-[340px] bg-white">
+          {/* Right: Visual stage synced with active step, locked to left column height on desktop */}
+          <div className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-ink text-ink-foreground lg:col-span-6">
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-white lg:aspect-auto lg:min-h-[260px] lg:flex-1">
               <img
                 key={current.image}
                 src={current.image}
                 alt={current.alt}
-                className="size-full object-cover"
+                className="size-full object-cover object-center lg:absolute lg:inset-0"
               />
             </div>
             <div className="p-6 sm:p-8">
