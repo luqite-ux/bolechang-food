@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { CheckCircle2, MapPin, Phone } from 'lucide-react'
 import { ProductGallery } from '@/components/product-gallery'
 import { AddToQuoteButton } from '@/components/add-to-quote-button'
 import { PrintButton } from '@/components/print-button'
@@ -115,12 +116,50 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       </div>
 
       <section className="border-t border-border bg-card py-14 print:hidden">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 lg:grid-cols-[1fr_2fr] lg:px-8">
-          <div>
-            <h2 className="text-2xl font-bold">Request a quote for this product</h2>
-            <p className="mt-3 text-muted-foreground">Send your target market and volume. We reply with sample and quotation details.</p>
+        <div className="mx-auto grid max-w-7xl items-stretch gap-10 px-4 lg:grid-cols-[5fr_7fr] lg:px-8">
+          <div className="flex flex-col justify-between gap-6">
+            <div>
+              <h2 className="text-2xl font-bold sm:text-3xl">Request a quote for this product</h2>
+              <p className="mt-3 text-muted-foreground">
+                Share your target market, packaging preference and estimated case volume. Our export team replies with sample availability and quotation details.
+              </p>
+
+              <ul className="mt-6 space-y-3 text-sm text-foreground/90">
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-safe" aria-hidden="true" />
+                  <span>Full OEM / ODM private-label packaging and in-house artwork support</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-safe" aria-hidden="true" />
+                  <span>Standard 15-day production lead time with 100,000 cases/month capacity</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-safe" aria-hidden="true" />
+                  <span>U.S. FDA registered (15999058106) and HACCP certified (002HACCP2500468)</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-safe" aria-hidden="true" />
+                  <span>Direct factory container loading with Jieyang Customs export filing</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="rounded-lg bg-ink p-5 text-ink-foreground">
+              <p className="text-sm font-semibold">Direct factory contact</p>
+              <p className="mt-3 flex items-center gap-2.5 text-sm">
+                <Phone className="size-4 shrink-0 text-primary" aria-hidden="true" />
+                <a href={company.phoneHref} className="underline underline-offset-4 tabular-nums">
+                  {company.phone}
+                </a>
+              </p>
+              <p className="mt-2.5 flex items-start gap-2.5 text-sm text-ink-foreground/80">
+                <MapPin className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+                <span>{company.address}</span>
+              </p>
+            </div>
           </div>
-          <div className="rounded-lg border border-border bg-background p-6">
+
+          <div className="rounded-lg border border-border bg-background p-6 sm:p-8">
             <RfqForm
               fixedProductSlug={p.slug}
               fixedProductLabel={`${p.name} (${p.sku})`}
