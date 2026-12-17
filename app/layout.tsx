@@ -10,6 +10,10 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-jakarta' })
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://bolechangfood.com'),
+  alternates: {
+    canonical: './',
+  },
   title: {
     default: 'BOLECHANG | OEM & ODM Snack Food Manufacturer',
     template: '%s | BOLECHANG',
@@ -47,6 +51,7 @@ const orgJsonLd = {
       '@type': 'Organization',
       name: company.legalName,
       alternateName: company.brand,
+      url: 'https://bolechangfood.com',
       logo: assets.logo,
       telephone: company.phone,
       foundingDate: String(company.founded),
@@ -62,6 +67,7 @@ const orgJsonLd = {
     {
       '@type': 'WebSite',
       name: 'BOLECHANG Snack Food Manufacturer',
+      url: 'https://bolechangfood.com',
       publisher: { '@type': 'Organization', name: company.legalName },
     },
   ],
